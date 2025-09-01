@@ -1,5 +1,6 @@
+require('dotenv').config()
 const mongoose = require("mongoose");
-const env = require('dotenv')
+
 //kullanılacak şemanın yaratılması
 const todoSchema = new mongoose.Schema({
   title: { type: String, required: true },
@@ -9,7 +10,7 @@ const todoSchema = new mongoose.Schema({
 });
 
 
-todoSchema.statics.addNote = async function(title,description,completed,createdAt){
+todoSchema.statics.addNote = async function(title,description,completed,userId,createdAt){
   const newNote = new this({
     title,
     description,
@@ -19,7 +20,6 @@ todoSchema.statics.addNote = async function(title,description,completed,createdA
 
   return newNote.save()
 }
-
 
 //modeli dışa aktarırken kullanılacak isim
 const Todo = mongoose.model(process.env.MONGO_COLLECTION, todoSchema);

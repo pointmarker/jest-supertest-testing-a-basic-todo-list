@@ -4,7 +4,6 @@ window.onload = function (){
     const todoId = pathParts.length > 3 ? pathParts[3] : null;
 
     if(!todoId){
-
         fetch('/api/todo')
         .then(res => res.json())
         .then(todo => {
@@ -80,15 +79,15 @@ async function close(e) {
     const textarea = e.target.previousSibling.tagName
     if(textarea === "TEXTAREA"){
         const li = e.target.closest("li")
+        const taskId= li.id
         
         try {  
             li.textContent = e.target.previousSibling.value
             li.display = "block"
             
-            const res = await fetch('/api/todo',{
+            const res = await fetch('/api/todo'+"/"+taskId,{
                 method: "PUT",
-                headers:{"Content-Type": "application/json"},
-                body: JSON.stringify({title: li.textContent, id: li.id})
+                headers:{"Content-Type": "application/json"}
             })
     
             if(!res.ok) throw new Error("değiştirme isteği başarısız")
@@ -97,22 +96,17 @@ async function close(e) {
             window.location.reload()
             
         } catch (err) {
-            console.error("deleteHandle hatası : ",err)
+            console.error("close function hatası : ",err)
         }
-        
-        
     }   
-
 }
 async function deleteHandle(e){
     const taskId= e.target.closest("li").id
-    console.log("çalıştı")
 
     try {  
-        const res = await fetch('/api/todo',{
+        const res = await fetch(`/api/todo/${taskId}`,{
             method: "DELETE",
-            headers:{"Content-Type": "application/json"},
-            body: JSON.stringify({id: taskId})
+            headers:{"Content-Type": "application/json"}
         })
 
         if(!res.ok) throw new Error("silme isteği başarısız")
